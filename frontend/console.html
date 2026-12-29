@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenIntel</title><style>
+body{margin:0;background:#050b16;color:#d5def0;font:14px/1.4 "IBM Plex Sans Condensed","Roboto Condensed",system-ui,sans-serif;padding:14px}
+header,nav,form,.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{justify-content:space-between}nav{margin:12px 0;border-bottom:1px solid #23344f}
+a{color:#8eb8ff}input,select,button{font:inherit;min-height:42px;padding:0 12px;background:#0b1424;color:#fff;border:1px solid #33496e}input{flex:1;min-width:180px}button{cursor:pointer}button.on,button.go{background:#2563eb}
+.bar{justify-content:space-between;margin-top:12px;padding:8px;background:#122038}.scroll{overflow-x:auto;max-height:65vh}table{width:100%;min-width:720px;border-collapse:collapse;background:#0b1424}th,td{padding:8px 10px;border-bottom:1px solid #1c2b45;text-align:left;vertical-align:top}th{position:sticky;top:0;background:#0e1a2e;color:#8fa3c2;cursor:pointer}pre{white-space:pre-wrap;font:inherit}[hidden]{display:none!important}
+</style></head><body>
+<header><b style="font-size:20px">OPENINTEL</b><a href="/classic">Cases, places, photo and account</a></header>
+<form id="login" hidden><input id="user" placeholder="Username" autocomplete="username" required><input id="pass" type="password" placeholder="Password" autocomplete="current-password" required><button class="go">Sign in</button></form>
+<main id="app" hidden><nav id="tabs"></nav>
+<form id="query"><input id="subject" placeholder="Organisation, public figure or topic" minlength="2" maxlength="120" required><input id="focus" placeholder="Topic or focus" maxlength="160"><select id="kind" aria-label="Subject type"><option value="organisation">Organisation</option><option value="public_figure">Public figure</option><option value="place">Place</option><option value="product">Product</option><option value="event">Event</option></select><button class="go" id="run">Run</button></form>
+<p id="status" role="status"></p><pre id="report"></pre>
+<div class="bar"><input id="filter" placeholder="Filter rows" aria-label="Filter rows"><button id="csv" type="button">Export CSV</button><select id="project" aria-label="Project"><option value="">New project</option></select><button id="save" type="button">Add rows to project</button><button id="analyse" type="button" hidden>Analyse project</button><button id="download" type="button">Download report</button></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div></main>
+<script src="/static/console.js"></script></body></html>
