@@ -26,12 +26,13 @@ function signedOut() {
 }
 async function signedIn() {
   me = await api("/api/me");
+  $("passForm").hidden = $("logout").hidden = !me.login;
   $("login").hidden = true; document.querySelector("main").hidden = $("accountBtn").hidden = false;
   $("apiState").textContent = `${Object.values(me.sources).filter(Boolean).length} of ${Object.keys(me.sources).length} sources ready`;
   aiReady = me.ai_brief; renderResults();
   $("who").textContent = `${me.username} (${me.role})`;
   $("chat").value = me.telegram_chat; $("telegramBox").hidden = !me.telegram;
-  $("admin").hidden = me.role !== "admin";
+  $("admin").hidden = !me.login || me.role !== "admin";
 }
 async function listUsers() {
   const rows = await api("/api/users");
@@ -42,7 +43,7 @@ $("login").addEventListener("submit", async e => {
   try { await api("/api/login", "POST", {username: $("user").value, password: $("pass").value}); $("pass").value = ""; await signedIn(); }
   catch (err) { $("loginError").textContent = err.message; $("loginError").hidden = false; }
 });
-$("accountBtn").addEventListener("click", () => { $("account").hidden = !$("account").hidden; if (!$("account").hidden && me.role === "admin") listUsers().catch(fail); });
+$("accountBtn").addEventListener("click", () => { $("account").hidden = !$("account").hidden; if (!$("account").hidden && me.login && me.role === "admin") listUsers().catch(fail); });
 $("logout").addEventListener("click", async () => { await api("/api/logout", "POST").catch(() => {}); try { localStorage.removeItem(HISTORY_KEY); } catch {} signedOut(); });
 $("chatSave").addEventListener("click", () => api("/api/me", "PUT", {telegram_chat: $("chat").value.trim()}).then(() => alert("Saved"), fail));
 $("passForm").addEventListener("submit", async e => {

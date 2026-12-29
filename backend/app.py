@@ -3,6 +3,7 @@ import base64
 import binascii
 import logging
 import os
+import secrets
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
@@ -43,11 +44,18 @@ RATE_LIMIT = 90  # requests per minute per client address
 _hits = defaultdict(deque)
 
 
+def login_required():
+    """Sign-in is off unless OPENINTEL_LOGIN=1: every visitor then shares the first administrator account."""
+    return os.getenv("OPENINTEL_LOGIN") == "1"
+
+
 @asynccontextmanager
 async def lifespan(_):
     db.init()
     if not db.one(select(db.users.c.id).limit(1)):
         password = os.getenv("ADMIN_PASSWORD", "")
+        if not login_required() and len(password) < 10:
+            password = secrets.token_urlsafe(24)
         if len(password) >= 10:
             admin = auth.create_user(os.getenv("ADMIN_USER") or "admin", password, "admin")
             db.import_old_cases(admin)
@@ -100,13 +108,18 @@ async def guard(request: Request, call_next):
 
 
 def current_user(request: Request):
-    user = auth.user_for(request.cookies.get(auth.COOKIE))
+    if login_required():
+        user = auth.user_for(request.cookies.get(auth.COOKIE))
+    else:
+        user = db.one(select(db.users).where(db.users.c.role == "admin").order_by(db.users.c.id).limit(1))
     if not user:
         raise HTTPException(401, "Sign in first.")
     return user
 
 
 def admin_user(user=Depends(current_user)):
+    if not login_required():
+        raise HTTPException(403, "Account management is off while sign-in is off.")
     if user["role"] != "admin":
         raise HTTPException(403, "Administrators only.")
     return user
@@ -176,7 +189,7 @@ def logout(request: Request, response: Response):
 
 @app.get("/api/me")
 def me(user=Depends(current_user)):
-    return {**public(user), "sources": {n: providers.is_configured(n) for n in providers.NAMES},
+    return {**public(user), "login": login_required(), "sources": {n: providers.is_configured(n) for n in providers.NAMES},
             "ai_brief": brief.configured(), "telegram": bool(os.getenv("TELEGRAM_BOT_TOKEN"))}
 
 
@@ -188,6 +201,8 @@ def update_me(body: Profile, user=Depends(current_user)):
 
 @app.post("/api/me/password")
 def change_password(body: PasswordChange, user=Depends(current_user)):
+    if not login_required():
+        raise HTTPException(403, "Account management is off while sign-in is off.")
     if not auth.verify_password(body.current, user["password"]):
         raise HTTPException(400, "Current password is wrong.")
     db.run(db.users.update().where(db.users.c.id == user["id"]).values(password=auth.hash_password(body.new)))
