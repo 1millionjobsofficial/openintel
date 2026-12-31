@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover"><title>Admin – 2 Million Jobs</title>
+<link rel="icon" type="image/png" href="favicon.png?v=3"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#0f2747;--blue:#1d5fd1;--line:#e1e7f0;--ink:#17233b;--soft:#64718a}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,sans-serif;background:#f4f6fa;color:var(--ink)}
+header{position:fixed;inset:0 auto 0 0;width:230px;background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 12px 18px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;z-index:5}
+header:empty{display:none}
+header b{font-size:17px;padding:0 10px 14px;margin-bottom:8px;border-bottom:1px solid #ffffff22}
+header button,header .btn{background:transparent;border:0;color:#d6e2f6;text-align:left;width:100%;flex:none;padding:9px 12px;border-radius:8px}
+header button:hover,header .btn:hover{background:#ffffff1a}
+header button.on{background:#fff;color:var(--navy);font-weight:700}
+main{padding:24px;max-width:1180px;margin:auto}
+header:not(:empty)+main{margin-left:230px;max-width:none}
+h1{font-size:24px;margin:0 0 16px}h2,h3{font-size:16px;margin:22px 0 10px}
+.stats,.features,.grid{display:grid;gap:12px;margin-bottom:16px}
+.stats{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.features{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));align-items:stretch}
+.stat,.card,.feature,.search{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0f27470d}
+.stat{padding:14px 16px;color:var(--soft);font-size:13px}.stat strong{display:block;font-size:26px;color:var(--ink)}
+button.feature,a.feature{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px;min-height:120px;border-top:4px solid var(--blue);text-decoration:none;color:var(--ink)}
+.feature strong{font-size:17px}.feature span{color:var(--soft);font-size:13px}.feature em{margin-top:auto;font-style:normal;font-weight:700;font-size:12px;background:#e8eefb;color:#1d4a9e;border-radius:99px;padding:2px 10px}
+.feature:hover{border-color:var(--blue)}
+.card{padding:16px;overflow-wrap:anywhere;margin-bottom:16px}.grid>.card{margin:0;display:flex;flex-direction:column;gap:4px}.grid>.card>.row:last-child{margin:auto 0 0;padding-top:10px}
+.grid>.card img{width:100%;height:140px;object-fit:cover;border-radius:8px}.grid>.card br{display:none}.grid>p{grid-column:1/-1}
+.card h2{margin:12px 0 4px;font-size:22px}
+.search{padding:10px;margin-bottom:14px}
+button,input,select,textarea,.btn{font:inherit;padding:8px 13px;border-radius:8px;border:1px solid #cbd5e4;background:#fff;color:var(--ink)}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#eef3fb}
+form button{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}form button:hover{background:#174ca8}
+button.danger{color:#b42318;border-color:#f1c4bf}button.danger:hover{background:#fdeceb}
+:focus-visible{outline:3px solid #7aa7f0;outline-offset:1px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--blue)}
+input[type=search]{width:100%}
+form.card{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-items:end}
+form.card>b,form.card>textarea,form.card>p,form.card>.row,form.card>button{grid-column:1/-1}
+form.card>p{margin:0}form.card>button{justify-self:start}form.card>.row{margin:0}
+form.card input:not([type=checkbox]),form.card select,form.card textarea,main>form input{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#e8eefb;color:#1d4a9e;margin-right:6px}
+.badge.good{background:#e2f5e9;color:#146c37}.badge.bad{background:#fdeceb;color:#b42318}.badge.warn{background:#fff1d6;color:#8a5300}
+.detail{max-width:760px}
+@media(max-width:860px){
+header{position:sticky;inset:0 0 auto 0;width:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}
+header b{display:none}header button,header .btn{width:auto;white-space:nowrap}
+header:not(:empty)+main{margin:0}main{padding:16px 12px 40px}
+.stats,.features{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}
+}
+</style><meta name="theme-color" content="#f4f6fa"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>.L-nav{padding-top:calc(20px + env(safe-area-inset-top,0px))!important}@media(max-width:860px){.shell aside.nav{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}}</style>
+</head><body><header id="bar"></header><main id="main"></main><script src="config.js"></script><script src="admin.js"></script></body></html>

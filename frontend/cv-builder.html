@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV Builder – 2 Million Jobs</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="manifest" href="/manifest.webmanifest">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:auto;padding:24px 16px;color:#1c2430;background:#fff}h1,h2{color:#14438f;line-height:1.25}h2{font-size:19px}.key{background:#fdeaf2;border-left:5px solid #c2306b;padding:12px 16px}label{display:block;font-weight:600;margin-top:10px}input,textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px;border:1px solid #c6ccd5;border-radius:6px}button{font:inherit;background:#14438f;color:#fff;border:0;border-radius:6px;padding:11px 20px;margin:16px 0;cursor:pointer}#cv{border:1px solid #c6ccd5;padding:24px;white-space:pre-line;overflow-wrap:anywhere}@media print{.no{display:none}#cv{border:0;padding:0}body{padding:0}}</style>
+<meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>body{padding-top:calc(24px + env(safe-area-inset-top,0px))}</style>
+</head>
+<body>
+<div class="no"><p><a href="/#home">Back to 2 Million Jobs</a></p><h1>CV Builder</h1><p>Fill in your details, then choose “Save as PDF” when printing. Nothing you type here is sent to us.</p><label for="name">Full name</label><input id="name"><label for="contact">Phone and email</label><input id="contact"><label for="town">Town and country</label><input id="town"><label for="about">About me</label><textarea id="about" rows="3"></textarea><label for="work">Work experience</label><textarea id="work" rows="3"></textarea><label for="edu">Education</label><textarea id="edu" rows="3"></textarea><label for="skills">Skills</label><textarea id="skills" rows="3"></textarea><button type="button" onclick="print()">Print or save as PDF</button></div>
+<div id="cv"><h1 id="p-name"></h1><p id="p-contact"></p><p id="p-town"></p><section id="s-about" hidden><h2>About me</h2><p id="p-about"></p></section><section id="s-work" hidden><h2>Work experience</h2><p id="p-work"></p></section><section id="s-edu" hidden><h2>Education</h2><p id="p-edu"></p></section><section id="s-skills" hidden><h2>Skills</h2><p id="p-skills"></p></section></div>
+<script>
+document.addEventListener('input',e=>{const k=e.target.id,p=document.getElementById('p-'+k);if(!p)return;p.textContent=e.target.value;const s=document.getElementById('s-'+k);if(s)s.hidden=!e.target.value.trim()});
+</script>
+<script src="/config.js"></script><script src="/visit.js"></script>
+</body>
+</html>

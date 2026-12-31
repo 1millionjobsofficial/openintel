@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms and Conditions – 2 Million Jobs</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="manifest" href="/manifest.webmanifest">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:auto;padding:24px 16px;color:#1c2430;background:#fff}h1,h2{color:#14438f;line-height:1.25}h2{font-size:19px}.key{background:#fdeaf2;border-left:5px solid #c2306b;padding:12px 16px}</style>
+<meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>body{padding-top:calc(24px + env(safe-area-inset-top,0px))}</style>
+</head>
+<body>
+<h1>Terms and Conditions</h1>
+<h2>1. Application handling fee</h2>
+<p>A fee shown before you apply covers the handling of your application. It does not guarantee a job.</p>
+<h2>2. Fee on job approval</h2>
+<p class="key">Once your job is approved, you, the employee or worker, will pay the approval fee shown when you apply: <strong id="fees">one amount for local jobs and one for international jobs</strong>. “Approved” means you have received a confirmed job offer. This is separate from the application handling fee.</p>
+<h2>3. Your information</h2>
+<p>You must give true and accurate information and documents.</p>
+<h2>Customer support</h2>
+<p>Email <a href="mailto:2millionjobsofficial@gmail.com">2millionjobsofficial@gmail.com</a> · <a href="https://wa.me/233539071126" target="_blank" rel="noopener">WhatsApp +233 53 907 1126</a> · <a href="tel:+233539071126">Call 053 907 1126</a></p>
+<p><a href="/#home">Back to 2 Million Jobs</a></p>
+<script src="/config.js"></script><script src="/visit.js"></script>
+<script>
+fetch((window.API_URL||'')+'/api/jobs').then(r=>r.json()).then(d=>{document.querySelector('#fees').textContent='GH₵'+d.site.approveLocal+' for local jobs and GH₵'+d.site.approveIntl+' for international jobs'}).catch(()=>{});
+</script>
+</body>
+</html>

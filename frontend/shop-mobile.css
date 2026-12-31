@@ -1,0 +1,36 @@
+.m-only{display:none}
+.sh-qty{width:72px!important;margin:0 4px!important;padding:5px!important;text-align:center}
+@media(max-width:760px){
+body{padding-bottom:env(safe-area-inset-bottom)}
+.top,.navrow,.hero,.cards,.wave,footer#help{display:none}
+.m-only{display:block}
+.m-head{position:sticky;top:0;z-index:8;background:#01480f;color:#fff;display:grid;grid-template-columns:13vw 1fr 13vw;align-items:center;padding:1vw 2.3vw 2vw;border-bottom:3px solid #35b522}
+.m-head button{background:none;border:0;color:#fff;padding:0;position:relative;cursor:pointer}.m-head svg{width:8vw;height:8vw}
+.m-head img{width:51vw;margin:auto;display:block}
+.m-cart b{position:absolute;right:0;top:-1.5vw;background:#e8362a;color:#fff;border-radius:99px;min-width:4.6vw;font:700 3vw/4.6vw Inter,sans-serif}
+#m-drop{position:absolute;left:2vw;top:14vw;z-index:9;background:#fff;border-radius:10px;box-shadow:0 8px 24px #0004;min-width:52vw}#m-drop a{display:block;padding:12px 16px;color:#10141c;text-decoration:none;font-weight:600}
+.m-search{grid-column:1/-1;display:flex;align-items:center;gap:3vw;background:#fff;border-radius:99px;padding:0 5vw;height:8.4vw;color:#111;margin-top:.6vw}.m-search svg{width:5vw;height:5vw}
+.m-search input{border:0;outline:0;flex:1;min-width:0;font:max(16px,3.6vw) Inter,sans-serif;background:none}
+.m-banner{display:flex;align-items:stretch;margin:2vw 2.3vw 0;border-radius:4vw;overflow:hidden;background:#f1f3f1;min-height:32vw}
+.m-banner div{flex:1;padding:4vw;display:flex;flex-direction:column;justify-content:center}.m-banner strong{font:800 7vw/1.05 Inter,sans-serif;color:#000}.m-banner strong span{display:block;color:#047a12}
+.m-banner p{margin:2vw 0 0;font-size:3.2vw;line-height:1.4}.m-banner img{width:42%;object-fit:cover}
+.m-title{display:flex;align-items:center;gap:3vw;background:#01480f;color:#fff;border-radius:4vw;margin:1.6vw 2.3vw 0;padding:0 4vw;height:8.6vw}.m-title svg{width:5.5vw;height:5.5vw}.m-title strong{font-size:4.4vw;margin-right:auto}.m-title button{background:none;border:0;color:#fff;font:700 3.1vw Inter,sans-serif;padding:2vw 0}
+main#products{padding:2vw 2.6vw 0;min-height:0}
+#mj-shop .sh-tabs,#mj-shop .sh-tools,.sh-card .sh-kicker,.sh-card .sh-heart,.sh-card s{display:none}
+main.browse #mj-shop .sh-tabs,main.browse #mj-shop .sh-tools{display:flex}main.browse .sh-tools input{display:none}main.browse .sh-card .sh-heart{display:block;width:8vw;height:8vw;top:1vw;right:1vw}
+.sh-grid{grid-template-columns:repeat(3,1fr);gap:2.6vw;margin-bottom:2vw}
+.sh-card,.sh-card:hover{padding:0 0 1vw;gap:.6vw;border:1px solid #e3e6e3;border-radius:2.6vw;box-shadow:0 1px 4px #0002}
+.sh-media{margin:0}.sh-pic{aspect-ratio:280/172;border-radius:2.4vw}.sh-tag{top:1vw;left:1vw;padding:2px 5px}
+.sh-card h3{font:700 2.85vw/1.25 Inter,sans-serif;margin:1vw 1vw 0;overflow-wrap:anywhere}
+.sh-card .sh-price{font:700 2.85vw Inter,sans-serif;color:#047a12}
+.sh-card .sh-buy{width:calc(100% - 2.6vw);margin-top:auto;padding:0;height:5.8vw;display:flex;align-items:center;justify-content:center;gap:1.6vw;background:#01480f;border:0;color:#fff;text-transform:none;letter-spacing:0;font:700 2.7vw Inter,sans-serif}
+.sh-card .sh-buy:not(:disabled):before{content:'';width:3.6vw;height:3.6vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M2 3h4l1 2h15l-3 9H9l.5 2H19v2H7.5L4.5 5H2z'/%3E%3Ccircle cx='9' cy='21' r='1.7'/%3E%3Ccircle cx='17' cy='21' r='1.7'/%3E%3C/svg%3E") center/contain no-repeat}
+.sh-card .sh-buy:disabled{background:#d5dad5;color:#555}
+.sh-empty{font-size:16px;padding:32px 0}
+.m-trust{display:flex;background:#d9efd9;border-radius:4vw;margin:0 2.3vw;padding:1.6vw 0;color:#062a17}
+.m-trust>div{flex:1;display:flex;align-items:center;justify-content:center;gap:2.5vw;font-size:2.5vw;line-height:1.35}.m-trust>div+div{border-left:2px solid #047a12}.m-trust svg{width:7vw;height:7vw;color:#047a12;flex:none}.m-trust strong{display:block;font-size:3.1vw}
+#orders{margin:4vw 0 0;padding:20px 12px;scroll-margin-top:30vw}
+#toast{bottom:6vw;width:max-content;max-width:90vw}
+body.orders-view .m-intro,body.orders-view .m-trust,body.orders-view .m-search{display:none}
+.m-copy{background:#01480f;color:#fff;text-align:center;font-size:12px;padding:16px;margin-top:4vw}
+}

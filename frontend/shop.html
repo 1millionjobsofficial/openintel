@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop – 2 Million Jobs</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#161b26;--navy:#0f2747;--muted:#6b7080;--line:#e6e2da;--paper:#fbfaf7;--gold:#8c6a2b;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+main{max-width:1200px;margin:auto;padding:0 20px 64px;min-height:0}
+h3{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2;margin:0}
+.sh-tabs{display:flex;justify-content:safe center;gap:30px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.sh-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:18px 0 14px;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;cursor:pointer;color:var(--muted)}
+.sh-tabs button.on{border-color:var(--navy);color:var(--navy)}
+.sh-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:20px 0}
+.sh-count{margin-right:auto;color:var(--muted);font-size:13px}
+.sh-tools input,.sh-tools select,.sh-modal input{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}
+.sh-tools input{width:240px;max-width:100%}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 24px;margin-bottom:56px}
+.sh-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.sh-card h3{margin-top:2px}.sh-card>.sh-buy{margin-top:auto}
+.sh-media{position:relative;width:100%;margin-bottom:8px}
+.sh-pic{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;border:0;padding:0;overflow:hidden;background:#f0ede6;color:#8d8778;font:italic 18px var(--serif);cursor:pointer}
+.sh-pic img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}.sh-pic:hover img{opacity:.88}
+.sh-heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;font-size:18px;color:var(--navy);cursor:pointer}
+.sh-tag{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px}.sh-tag.sale{background:#8f2d1f}
+.sh-kicker{font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.sh-price{font-weight:600}s{color:#9a958a;font-size:13px}
+.sh-buy{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:2px;padding:11px 22px;font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.sh-card .sh-buy{width:100%;background:transparent;color:var(--navy);margin-top:10px}
+.sh-buy:hover,.sh-card .sh-buy:hover{background:var(--ink);color:#fff}
+.sh-buy:disabled,.sh-card .sh-buy:disabled{background:transparent;color:#a5a095;border-color:var(--line);cursor:default}
+.sh-plain{background:none;border:0;cursor:pointer;font:inherit;font-size:13px;text-decoration:underline;color:var(--muted)}
+.sh-empty{grid-column:1/-1;text-align:center;padding:64px 0;color:var(--muted);font:italic 22px var(--serif)}
+#orders{border-top:1px solid var(--line);padding-top:40px;scroll-margin-top:90px;max-width:760px;margin:auto}
+#orders>h3{text-align:center;font-size:30px;margin-bottom:20px}#orders>button,#orders>p{display:block;margin:0 auto;text-align:center}
+.sh-order{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:14px}
+.sh-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sh-track{display:flex;gap:6px;list-style:none;padding:0;margin:16px 0 6px}.sh-track li{flex:1;border-top:2px solid var(--line);padding-top:7px;font-size:12px;color:#9a958a}.sh-track li.done{border-color:var(--navy);color:var(--ink);font-weight:600}
+.sh-status{color:var(--muted);font-size:14px}
+.sh-modal{width:min(440px,92vw);max-height:90vh;border:0;border-radius:4px;padding:28px;background:#fff;color:var(--ink)}
+.sh-modal::backdrop{background:#10182899}
+.sh-modal p{white-space:pre-line;overflow-wrap:anywhere;color:var(--muted)}
+.sh-modal input{width:100%;margin-bottom:12px}.sh-modal label{font-size:13px;font-weight:600}
+.sh-modal.wide{width:min(860px,94vw)}.sh-modal.wide[open]{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sh-detail{display:flex;flex-direction:column;gap:10px;align-items:flex-start;justify-content:center}.sh-detail h3{font-size:32px}
+.sh-modal.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:0;width:min(420px,100vw);max-width:100vw}
+.sh-line{padding:14px 0;border-bottom:1px solid var(--line)}
+.sh-step{width:28px;height:28px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+:focus-visible{outline:2px solid #3f6fd1;outline-offset:2px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:2px;z-index:20}
+.sh-banner{background:var(--navy);color:#fff;padding:9px 16px;text-align:center;font-size:13px}
+.sh-closed{text-align:center;padding:80px 20px;font-size:20px}
+:root{--navy:#14438f;--paper:#fff;--line:#dbe4f3;--gold:#147a52;--blue:#14438f;--green:#147a52;--pink:#c2306b;--soft-blue:#eaf2ff;--soft-green:#e6f6ee;--soft-pink:#fdeaf2}
+.sh-tabs button.on{border-color:var(--pink);color:var(--blue)}
+.sh-card{border:1px solid var(--line);padding:10px 10px 14px;background:#fff}.sh-card:hover{border-color:var(--blue)}
+.sh-pic{background:var(--soft-blue);color:#52698f}
+.sh-kicker{color:var(--green)}.sh-price{color:var(--green);font-size:17px}.sh-tag.sale{background:var(--pink)}
+.sh-heart{color:var(--pink)}
+.sh-card .sh-buy{background:var(--blue);color:#fff}.sh-card .sh-buy:hover{background:var(--green);border-color:var(--green)}
+.sh-card .sh-buy:disabled{background:#eef1f6;color:#7d8799}
+#orders{background:var(--soft-green);border:0;border-top:4px solid var(--green);max-width:none;padding:32px 20px}
+#orders>*{max-width:760px;margin-left:auto;margin-right:auto}
+.sh-track li.done{border-color:var(--green)}
+@media(max-width:640px){header{grid-template-columns:1fr 1fr;padding:12px 16px}header .brand{grid-column:1/-1;grid-row:1}header nav{gap:14px}.sh-grid{grid-template-columns:1fr 1fr;gap:28px 12px}.sh-card h3{font-size:19px}.sh-card .sh-buy{padding:10px 4px;letter-spacing:.04em}.sh-tools input{width:100%}.sh-modal.wide[open]{grid-template-columns:1fr}}
+
+:root{--green:#047a12;--dark:#062a17;--bright:#12a51c}
+body{background:#fff}
+.top{position:sticky;top:0;z-index:6;background:#056815;color:#fff;display:flex;align-items:center;gap:16px;padding:6px max(16px,calc(50% - 590px))}
+.top a,.top button,.navrow a{font:600 16px Inter,sans-serif;color:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:10px}
+.top .name{margin-right:auto}.who{display:flex;align-items:center;gap:8px;border-right:1px solid #ffffff66;padding-right:22px}
+.pill{display:flex;align-items:center;gap:8px;background:var(--bright);border-radius:99px;padding:8px 24px}
+.navrow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1213px;margin:auto;padding:8px 28px}
+.navrow img{width:min(430px,100%);display:block}
+.navrow nav{display:flex;align-items:center;margin-right:80px}.navrow nav a{color:#10141c;font-weight:500;font-size:20px;padding:6px 36px;border-left:1px solid #9aa0a8}.navrow nav a:first-child{border:0}
+.hero{position:relative;max-width:1188px;margin:0 auto;min-height:330px;border-radius:28px 0 0 28px;overflow:hidden;background:#f1f1f1;display:flex;align-items:center}
+.hero img{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:right center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.hero div{position:relative;padding:32px 52px}
+.hero h1{margin:0;font:800 clamp(40px,7vw,88px)/.98 Inter,sans-serif;letter-spacing:-.02em;color:#000}.hero h1 span{display:block;color:var(--green)}
+.hero p{margin:18px 0 0;font-size:clamp(16px,2.2vw,26px);color:#000}
+.hero p:after{content:'';display:block;width:150px;height:6px;border-top:5px solid var(--bright);border-radius:50%;margin:12px 0 0 220px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1213px;margin:auto;padding:36px 28px 26px}
+.info{background:#fff;border-radius:14px;box-shadow:0 3px 16px #0002;border-top:8px solid var(--green);text-align:center;display:flex;flex-direction:column;padding-bottom:14px}
+.pic{position:relative}.pic img{width:100%;aspect-ratio:379/256;object-fit:cover;display:block}
+.pic span{position:absolute;left:50%;top:3.5%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;background:var(--green);border:4px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center}.pic span svg{width:55%;height:55%}
+.info h2{margin:14px 0 0;font-size:26px}.info p{margin:2px 10px 16px;font-size:18px;flex:1}
+.go{align-self:center;width:72%;background:var(--green);color:#fff;border-radius:99px;padding:14px;font-weight:700;font-size:18px;text-decoration:none}
+#products{scroll-margin-top:60px}
+.wave{display:block;width:100%;height:48px;margin-bottom:-1px}
+footer{background:var(--dark);color:#fff}
+.foot{display:grid;grid-template-columns:1.7fr 1.5fr 1fr;gap:36px;align-items:center;max-width:1213px;margin:auto;padding:14px 32px 34px}
+.foot .big{font:700 48px/1.1 'Cormorant Garamond',Georgia,serif}.foot .tag{font:italic 500 23px/1.35 'Cormorant Garamond',Georgia,serif;margin:8px 0 0}
+.lines{border-left:2px solid #fff9;border-right:2px solid #fff9;padding:0 36px}
+.lines a{display:flex;gap:16px;align-items:center;color:#fff;margin:6px 0;line-height:1.35;text-decoration:none}.lines a u{display:block;overflow-wrap:anywhere}.lines svg{flex:none;width:34px;height:34px}
+.ask{background:var(--green);border-radius:20px;text-align:center;padding:14px}.ask p{margin:0 0 12px;font-weight:600}.ask a{display:block;background:#fff;color:var(--green);border-radius:99px;padding:11px;font-weight:700;text-decoration:none}
+.copy{background:#048a18;text-align:center;padding:14px;font-size:18px}
+.sh-tabs button.on{border-color:var(--green);color:var(--green)}
+.sh-card .sh-buy,.sh-buy{background:var(--green);border-color:var(--green);border-radius:99px;color:#fff}
+.sh-pic{background:#eef6ef;color:#4c6b52}.sh-kicker,.sh-price{color:var(--green)}
+#orders{background:#eaf6ec;border-top-color:var(--green)}.sh-track li.done{border-color:var(--green)}
+@media(max-width:760px){.top{padding:6px 12px;gap:10px}.top .name span{display:none}.who{padding-right:10px}.pill{padding:7px 14px}.navrow{justify-content:center;padding:8px 12px}.navrow nav{margin:0}.navrow nav a{font-size:15px;padding:4px 14px}
+.hero{display:block;border-radius:0}.hero img{position:static;width:100%;height:200px;-webkit-mask-image:none;mask-image:none}.hero div{padding:20px}.hero p:after{margin-left:60px}
+.cards{grid-template-columns:1fr;padding:36px 20px;gap:44px}.foot{grid-template-columns:1fr;text-align:center}.lines{border:0;padding:0;text-align:left;justify-self:center}}
+#orders{display:none}
+body.orders-view .hero,body.orders-view .cards,body.orders-view #mj-shop .sh-tabs,body.orders-view #mj-shop .sh-tools,body.orders-view #mj-shop .sh-grid{display:none!important}
+body.orders-view #orders{display:block;border:0;background:none;padding:28px 0}
+#orders>p{text-align:center}.sh-success{background:#e2f5e9;border:1px solid #12a51c;border-radius:10px;padding:14px;color:#0b5b16;font-weight:600}
+.sh-stars{color:#b7791f;font-size:13px;letter-spacing:1px}
+.sh-modal select,.sh-modal textarea{width:100%;font:inherit;padding:9px 12px;margin-bottom:12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+@media print{body>*:not(dialog.receipt){display:none!important}dialog.receipt{position:static;border:0;max-height:none;width:100%}.sh-noprint{display:none!important}dialog::backdrop{display:none}}
+</style>
+<link rel="stylesheet" href="/shop-mobile.css">
+<meta name="theme-color" content="#01480f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>.top{padding-top:calc(6px + env(safe-area-inset-top,0px))}@media(max-width:760px){.m-head{padding-top:calc(1vw + env(safe-area-inset-top,0px))!important}}</style>
+</head>
+<body>
+<div class="m-only m-head"><button type="button" id="m-menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4h20v3H2zM2 10.5h20v3H2zM2 17h20v3H2z"/></svg></button><img src="/shop-m-logo.jpg" alt="2 Million Jobs – The Shop"><button type="button" class="m-cart" aria-label="Cart"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h4l1 2h15l-3 9H9l.500 2H19v2H7.500L4.500 5H2z"/><circle cx="9" cy="21" r="1.7"/><circle cx="17" cy="21" r="1.7"/></svg><b>0</b></button>
+<nav id="m-drop" hidden><a href="/#intl-overview">Back to jobs</a><a href="#orders">My Orders</a><a href="#" id="m-log">Log in / Log out</a></nav>
+<label class="m-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="m-search" placeholder="Search for products..." aria-label="Search for products"></label></div>
+<div class="m-only m-intro"><div class="m-banner"><div><strong><span>Welcome</span> to the shop</strong><p>Pick what you need, order it and follow it here.</p></div><img src="/shop-hero.jpg" alt=""></div><div class="m-title"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3h4l1 2h15l-3 9H9l.500 2H19v2H7.500L4.500 5H2z"/><circle cx="9" cy="21" r="1.7"/><circle cx="17" cy="21" r="1.7"/></svg><strong>Our Products</strong><button type="button" id="m-all">View All →</button></div></div>
+<div class="top"><a class="name" href="/shop.html"><svg class="" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h3l2.5 12h10l2.5-8H7"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span>2 Million Jobs</span></a><div class="who"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><button id="account" type="button">Log in</button></div><div class="pill"><svg class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h3l2.5 12h10l2.5-8H7"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><button id="sh-cart" type="button">Cart (0)</button></div></div>
+<div class="navrow"><a href="/shop.html"><img src="/shop-logo.jpg" alt="2 Million Jobs – The Shop"></a><nav><a href="/#home" aria-label="Home"><svg class="" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10"/></svg></a><a href="/#intl-overview">Back to jobs</a><a href="#orders"><svg class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>My Orders</a></nav></div>
+<section class="hero"><img src="/shop-hero.jpg" alt=""><div><h1><span>Welcome</span>to the shop</h1><p>Pick what you need, order it and follow it here.</p></div></section>
+<section class="cards">
+<article class="info"><div class="pic"><img src="/shop-hero.jpg" alt=""><span style="left:52%"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h3l2.5 12h10l2.5-8H7"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg></span></div><h2>Easy ordering</h2><p>Add several items to one cart.</p><a class="go" href="#products">Shop Now →</a></article>
+<article class="info"><div class="pic"><img src="/shop-track.jpg" alt=""><span style="left:50%"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l3 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div><h2>Order tracking</h2><p>See each stage of your order.</p><a class="go" href="#orders">Track Order →</a></article>
+<article class="info"><div class="pic"><img src="/shop-help.jpg" alt=""><span style="left:47.5%"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 13h3v6H4zM17 13h3v6h-3zM18 19c0 2-3 2-5 2"/></svg></span></div><h2>Here to help</h2><p>Get in touch with any question.</p><a class="go" href="https://wa.me/233539071126" target="_blank" rel="noopener">Contact Us →</a></article>
+</section>
+<main id="products"><div id="page"></div></main>
+<div class="m-only m-trust"><div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l10 4v7c0 6-4 9.500-10 11C6 21.500 2 18 2 12V5z"/><path d="M7 12l3.500 3.500L17 9" fill="none" stroke="#fff" stroke-width="2.6"/></svg><span><strong>Quality Guaranteed</strong>Trusted by thousands</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 16v-4a8 8 0 0116 0v4M4 13h3v6H4zM17 13h3v6h-3zM18 19c0 2-3 2.5-6 2.5"/></svg><span><strong>24/7 Support</strong>Contact us anytime</span></div></div>
+<svg class="wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C200-6 420 34 700 22S1050 4 1200 10V48H0z" fill="#048a18"/><path d="M0 40C220 10 430 46 720 34S1060 18 1200 22V48H0z" fill="#062a17"/></svg>
+<footer id="help"><div class="foot"><div><div class="big">2 Million Jobs</div><p class="tag">Your trusted shop for quality services and products.</p></div>
+<div class="lines"><a href="mailto:2millionjobsofficial@gmail.com"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Email<u>2millionjobsofficial@gmail.com</u></span></a><a href="https://wa.me/233539071126" target="_blank" rel="noopener"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-5A9 9 0 118 19.4zM9 8c0 4 3 7 7 7l1-2-3-1-1 1c-1.500-.5-2.5-1.500-3-3l1-1-1-3z"/></svg><span>WhatsApp<u>+233 53 907 1126</u></span></a><a href="tel:+233539071126"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1.5 3 3 4.5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></svg><span>Call<u>053 907 1126</u></span></a></div>
+<div class="ask"><p>Questions about an order?<br>Get in touch with us.</p><a href="https://wa.me/233539071126" target="_blank" rel="noopener">Contact Us →</a></div></div><div class="copy">© 2 Million Jobs. All rights reserved.</div></footer>
+<div class="m-only m-copy">© 2 Million Jobs. All rights reserved.</div>
+<div id="toast" role="status" hidden></div>
+<script src="/config.js"></script><script src="/visit.js"></script><script src="/shop.js"></script><script src="/shop-mobile.js"></script>
+</body>
+</html>
